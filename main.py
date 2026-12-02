@@ -37,6 +37,7 @@ FRUITS = [
     "Tangerine",
     "Nectarine",
     "Passion Fruit",
+    "Dragon Fruit",
 ]
 
 
