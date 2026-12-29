@@ -20,6 +20,8 @@ Get a specific number of random fruits:
 uv run main.py 5
 ```
 
+The count must be between 1 and 1000 (inclusive).
+
 View help:
 ```bash
 uv run main.py --help
@@ -52,7 +54,7 @@ Blueberry
 ## Features
 
 - Returns one random fruit by default
-- Accepts a number argument to return multiple fruits
+- Accepts a number argument to return multiple fruits (count must be between 1 and 1000)
 - Comprehensive list of 30 different fruits
 - Proper error handling for invalid inputs
 - Clean command-line interface with help documentation

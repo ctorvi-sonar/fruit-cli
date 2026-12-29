@@ -40,6 +40,11 @@ FRUITS = [
     "Dragon Fruit",
 ]
 
+# Upper bound on the number of fruits that can be requested in a single call,
+# to prevent unbounded memory allocation (resource exhaustion) from a large
+# user-supplied count.
+MAX_FRUIT_COUNT = 1000
+
 
 def get_random_fruits(count: int) -> List[str]:
     """
@@ -53,9 +58,13 @@ def get_random_fruits(count: int) -> List[str]:
 
     Raises:
         ValueError: If count is less than or equal to 0.
+        ValueError: If count exceeds MAX_FRUIT_COUNT.
     """
     if count <= 0:
         raise ValueError("Count must be a positive integer")
+
+    if count > MAX_FRUIT_COUNT:
+        raise ValueError(f"Count must not exceed {MAX_FRUIT_COUNT}")
 
     # Use random.choices to allow duplicates when count > len(FRUITS)
     return random.choices(FRUITS, k=count)
@@ -78,7 +87,7 @@ Examples:
         nargs="?",
         type=int,
         default=1,
-        help="Number of random fruits to generate (default: 1)",
+        help=f"Number of random fruits to generate, 1-{MAX_FRUIT_COUNT} (default: 1)",
     )
     return parser.parse_args()
 
